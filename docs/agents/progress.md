@@ -2,6 +2,13 @@ Storm Prep signal notes (risk rule v2). Still current for the risk rule and even
 
 # Progress
 
+## 2026-12-05: No-prose audit of agent-facing text
+
+- Named gap: agent rules that a machine can check lived only as prose.
+- Added `tests/test_agent_rules.py` (9 checks: dependency allow-list, no tracked `.env`/`var/`, one home for contract shapes, contract fields snapshot `tests/fixtures/contract_fields.json`, timeout on every network call, pure `compute_risk`/`allocate`, complete `docs/agents/index.md`, `docs/humans/` length cap, no identical docs).
+- Deleted the prose they replace from `docs/agents/working-rules.md`, `AGENTS.md`, and both `.cursor/rules/*.mdc`. `plan-of-attack.md` is now a pointer to `reservegate.md` (it was a byte copy). Index row added for `plans/fleet-telemetry.md`.
+- Classification, surviving prose, and the proposed ablation: `docs/agents/no-prose-audit.md`.
+
 ## 2026-09-27: Docs — demo totals, track line, preview links
 
 - Named gap: judge-facing docs still showed the old demo tape total (0.164 / 51.9%) and a single top link row that mixed core and preview surfaces.
