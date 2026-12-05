@@ -18,10 +18,11 @@ Open this index, then the one file the task needs.
 | `dam-forecast.md` | You are changing the ERCOT day-ahead (DAM) fetch, the `var/dam/` cache or DAM fixtures, the Next 24 h price panel, or running `fetch_dam_prices.py` / `backtest_dam.py` |
 | `reservegate-summarized.md` | You need the product in one sitting |
 | `reservegate.md` | You need the hackathon build plan and the frozen tick |
-| `plan-of-attack.md` | Same build plan as `reservegate.md` |
+| `plan-of-attack.md` | Never: pointer to `reservegate.md` |
 | `plans/operator-console.md` | You are designing the operator console past the hackathon data limits |
 | `backend.md` | You are changing `server/`, the `/v1` API, the Render deploy, or the Vercel wall deploy |
 | `feeds-proxy.md` | You are changing ERCOT auth, `/v1/feeds`, or Vite ERCOT keys |
+| `plans/fleet-telemetry.md` | You are changing the last-reading `charge_state` / `power_kw` columns on `/fleet` or `GET /v1/homes` |
 | `plans/operator-console-prompts.md` | You are launching a parallel agent to build that console |
 | `plans/fleet-persist-prompts.md` | You are launching a parallel agent to persist the 10k fleet in Supabase |
 | `plans/fleet-controller-prompts.md` | You are launching parallel agents to run the 10k fleet through the controller |
@@ -52,3 +53,4 @@ Open this index, then the one file the task needs.
 | `mode-stale-hold.md` | You are changing snapshot mode overlay, the fleet intent banner, or the Hold/Auto POST path |
 | `operator-settings.md` | You are changing the operator settings table, the mode POST persist, or how the live worker reads HOLD / AUTO |
 | `mobile-layout.md` | You are changing phone-portrait layout, safe-area padding, Replay rails on small screens, or the fleet table card stack |
+| `no-prose-audit.md` | You are adding or deleting an agent rule, or running the prose ablation |

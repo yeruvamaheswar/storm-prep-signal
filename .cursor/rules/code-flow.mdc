@@ -10,6 +10,5 @@ alwaysApply: false
 - The Mermaid diagrams are mandatory. Update the diagrams in "At a glance" and "Full flow", not only the file map and text.
 - Update the `docs/humans/code-flow.md` diagram only if the one-glance picture changed.
 - Never replace a diagram with prose.
-- `tests/test_code_flow.py` fails when a `server/**/*.py` or `scripts/*.py` path, or a top-level `web/src/` folder, is missing from `docs/agents/code-flow.md`, or when a Mermaid diagram is deleted.
 
 The flow itself lives in `docs/agents/code-flow.md`. Read it there; do not copy it here.

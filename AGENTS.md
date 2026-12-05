@@ -7,19 +7,18 @@ It does not hold the product, the team, the deadlines, or how work is chosen. Pr
 
 `docs/agents/` is for coding agents. A file there can be any length. Do not open the folder and read every file.
 
-`docs/humans/` is for people. Each file uses simple English. A person should finish it in 30 to 60 seconds. When a page needs more than that, move the detail to `docs/agents/` and leave a short pointer in `docs/humans/`.
+`docs/humans/` is for people. Each file uses simple English. `tests/test_agent_rules.py` caps each page at about a minute of reading.
 
 ## Third shelf
 
-`CONSTRAINTS.md` and `DESIGN.md` at the repo root are frozen contracts. They are not old notes. Open `CONSTRAINTS.md` before changing behavior it names. Open `DESIGN.md` before changing the look of the wall. A note in `docs/agents/` does not override a frozen contract. A file marked later does not override `docs/agents/reservegate.md` or `CONSTRAINTS.md` on the tick, the shapes, or the invariants. File-lock lines in those older notes are not live; `docs/agents/gap-work.md` wins on how work is chosen. Narrower-wins applies only among files with the same status.
+`CONSTRAINTS.md` and `DESIGN.md` at the repo root are frozen contracts. They are not old notes. Open `CONSTRAINTS.md` before changing behavior it names. Open `DESIGN.md` before changing the look of the wall. A file marked later does not override `docs/agents/reservegate.md` or `CONSTRAINTS.md` on the tick, the shapes, or the invariants. Narrower-wins applies only among files with the same status.
 
 ## What to open
 
-1. This file. It is already loaded.
-2. `docs/agents/index.md`.
-3. If the chat has not named a gap, `docs/agents/gap-work.md`, then name one.
-4. The one file whose "Open it when" line matches the task.
-5. The source files you are about to change.
+1. `docs/agents/index.md`.
+2. If the chat has not named a gap, `docs/agents/gap-work.md`, then name one.
+3. The one file whose "Open it when" line matches the task.
+4. The source files you are about to change.
 
 Open a `docs/humans/` page only when you are writing one, or checking that a person can read it in about a minute.
 
@@ -41,7 +40,7 @@ When the chat and a file disagree, re-read the file and follow it. This file win
 Write a note before the chat ends when a later chat will need a decision, a contract, or a fact from this one.
 
 - Add or update a file in `docs/agents/`. Name it for the topic. Put the decision first, then the detail. Any length is fine.
-- When a person on the team must read it, also add `docs/humans/<topic>.md`. One topic, simple English, readable in 30 to 60 seconds. Point at the agent file for the rest.
+- When a person on the team must read it, also add `docs/humans/<topic>.md`. One topic, simple English. Point at the agent file for the rest.
 - Leave this file unchanged unless the strategy for reading or writing context changes.
 - In the chat, name the file you wrote. Do not paste the whole document.
 - In the pull request, record the files touched, what `pytest -q` reported, and the path of any new context file.
