@@ -92,25 +92,7 @@ DESIGN.md                   how the wall looks
 
 Setting `ZONES` in `.env.example`: `ZONES=Houston:48201,North:48113,South:48355,West:48329`. These are ERCOT's 4 load zones, each with one anchor county (Harris, Dallas, Nueces, Midland). `read_settings()` returns it as `"zones"`, a dict of zone name to county FIPS code (a string), and defaults to the same value.
 
-New contract fields, all with defaults:
-
-- `Home.zone: str = ""`
-- `Home.updated_at: str = ""` (ISO 8601 with UTC offset; empty until the fleet stamps a write)
-- `Policy.intent: str = "hold"` and `Policy.intent_reason: str = ""` (`charge` \| `discharge` \| `hold`)
-- `TickResult.intent: str = "hold"` and `TickResult.intent_reason: str = ""` (from `acted_intent`, so it names what the fleet was ordered to do this tick; reasons add `grid_call`, `no_grid_call` and `zone_price`)
-- `Allocation.per_home_kw` stays one dict; values are now signed (`>0` discharge, `<0` charge)
-- `TapeFrame.weather_fixture: Optional[str] = None`
-- `Policy.zone_reserve_pct: dict` and `Policy.zone_reasons: dict` (both `default_factory=dict`)
-- `TickResult.zone_reserve_pct`, `zone_reasons`, `zone_delivered_mw: dict` (all `default_factory=dict`) and `weather_label: str = "none"`
-- `TickResult.plant`, `feed`, `zone_telemetry: dict` (all `default_factory=dict`; empty when `TELEMETRY_FEED=0`). Shapes: `docs/agents/telemetry-vpp.md`.
-- `TickResult.charging_mw: float = 0.0` and `zone_charging_mw: dict` (confirmed MW absorbed from the grid; never counted in `delivered_mw`), and `TickResult.grid_down_zones: list` (sorted zone names from the frame's `grid_down` event). Added 2026-09-26.
-
-- `Policy.zone_intent: dict` and `TickResult.zone_intent: dict` (`default_factory=dict`; zone name to `charge` \| `hold` \| `discharge`, set only from zone prices). Added 2026-09-26 / copied to ticks 2026-09-27.
-- `Home.county: str = ""` (county FIPS from `fleet.ZONE_COUNTIES`, a simulation roster; the `/flow` session assigns it, `new_fleet` leaves it empty). Added 2026-09-26.
-- `Policy.county_reserve_pct: dict`, `Policy.county_reasons: dict`, `TickResult.county_reserve_pct: dict`, `TickResult.county_reasons: dict` (all `default_factory=dict`; county FIPS to the floor percent that county's homes keep and its reason, for every roster county of a zone an active alert names; empty with no county alert). Added 2026-09-26.
-- `TapeFrame.dam_fixtures: list` (`default_factory=list`; paths of the NP4-190-CD day files published at that tick: today's, plus tomorrow's from 13:30 CT). Added 2026-09-27.
-- `Policy.zone_charge_hours: dict` and `Policy.zone_charge_why: dict` (both `default_factory=dict`; zone to the chosen DAM hour starts, and zone to `dam_cheap_hour` \| `rt_dip` \| `cheaper_hour_later` \| `no_payback` \| `full` \| `sell_band`; set only for zones with DAM hours). Added 2026-09-27. `before_spike` added 2026-09-27 (later).
-- `TickResult.dam_hours`, `zone_hours_needed`, `zone_charge_hours`, `zone_charge_why: dict` (all `default_factory=dict`; `dam_hours` is zone to `[{hour_start, usd_mwh}]`, the 24-hour window the rule read), `TickResult.dam_label: str = "none"` (`ercot` on Live, `recorded:ERCOT NP4-190-CD` on tapes) and `TickResult.dam_as_of: Optional[str] = None` (the delivery dates read, comma-separated). Added 2026-09-27. Detail: `docs/agents/dam-forecast.md`.
+Contract fields, their defaults and their meaning live in `server/engine/contracts.py`. `tests/test_agent_rules.py` fails if one is renamed or removed.
 
 Rule: zone and county floors react only to weather alerts; there is no per-zone ERCOT outage threshold. A county an active alert names keeps the storm reserve, whatever the alert type; a county the alert does not name keeps the base floor (changed 2026-09-27: JEV removed, user decision). Zone intent reads each zone's own price (allocation rule step 9), and with DAM hours each zone charges in its cheapest DAM hours (added 2026-09-27).
 

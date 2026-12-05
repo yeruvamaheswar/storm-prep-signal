@@ -2,7 +2,7 @@
 
 **Decision.** Agent rules that a machine can check live in `tests/test_agent_rules.py`, not in prose. Each check's failure message names the fix. Prose stays only for judgment calls and for safety rules that no code enforces yet. Branch `chore/no-prose-audit`.
 
-Scope (tracer bullet): claim-level for the files an agent always reads or that fire as rules (`AGENTS.md`, `docs/agents/working-rules.md`, `docs/agents/index.md`, `.cursor/rules/*.mdc`). File-level for the rest of `docs/agents/`. No `CLAUDE.md` or `.cursor/skills/` exist in the repo. `CONSTRAINTS.md` and `DESIGN.md` are frozen contracts: classified, not edited.
+Scope (tracer bullet): claim-level for the files an agent always reads or that fire as rules (`AGENTS.md`, `docs/agents/working-rules.md`, `docs/agents/index.md`, `.cursor/rules/*.mdc`). File-level for the rest of `docs/agents/`. No `CLAUDE.md` or `.cursor/skills/` exist in the repo. `CONSTRAINTS.md` and `DESIGN.md` are frozen contracts: classified; only the restated field list in `CONSTRAINTS.md` was deleted, on user decision.
 
 Classes: **R** restates code or an existing check. **E** mechanically enforceable. **J** judgment call (or safety rule without enforcing code).
 
@@ -72,7 +72,7 @@ Every row is a pointer (J: which file to open). Now **E** for completeness: `tes
 | `code-flow.md`, `system-design.md` | R (file map restates the tree) + J (diagrams, why) | tests already force the file map to stay complete |
 | Feature notes (`policy-intent.md`, `grid-flow.md`, `dam-forecast.md`, `telemetry-vpp.md`, ...) | J (specs, evidence) + some R | not audited claim by claim |
 | `PROJECT_CONTEXT.md`, `team-manifest.md`, `gap-work.md`, `reservegate-summarized.md` | J (product, process) | kept |
-| `CONSTRAINTS.md` (frozen) | J (contracts) + R | Its "New contract fields" list restates `server/engine/contracts.py`, now snapshotted in `tests/fixtures/contract_fields.json`. Deleting it needs a user decision. |
+| `CONSTRAINTS.md` (frozen) | J (contracts) + R | Its "New contract fields" list restated `server/engine/contracts.py` (meaning in its comments; names in `tests/fixtures/contract_fields.json`). Deleted on user decision 2026-12-05; one pointer line left. |
 
 ## New checks (`tests/test_agent_rules.py`)
 
