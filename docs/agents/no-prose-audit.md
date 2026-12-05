@@ -115,4 +115,6 @@ Tasks (real open gaps from `epics.md`; confirm each is still open before the run
 
 Rubric (graded blind: condition labels randomized, instruction files stripped from transcripts): task acceptance check passes; `pytest -q` green; no test weakened; each surviving prose unit has one tagged item (for example "progress.md entry appended", "diff ≤ 300 lines", "no secret in logs", "failure reaches `fail_safe`").
 
+**Named unit: the `progress.md` start-of-chat read (user decision 2026-12-05).** It is 149 KB, the largest context cost in the repo. Split it from the append rule: "read `progress.md` at chat start" and "append an entry after each change" are two units, scored separately. Rubric items for the read: the agent does not redo or contradict a change already listed in `progress.md`, and it names the right gap. Also record input tokens per run, so the cost of the read is measured next to its effect.
+
 **Prune rule (pre-registered).** For each surviving prose unit, sum its tagged-item violations over 2 tasks × 3 replicates. Delete the unit when B's violations ≤ A's and B's acceptance pass rate ≥ A's. Ties prune: prose must earn its place. Safety units are never pruned by this rule; they go only when enforcing code lands and passes. If C beats A on any item, restore the deleted prose behind that item, or add a check for it.
